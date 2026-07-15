@@ -1,0 +1,16 @@
+[
+  {
+    "url": "\"https://github.com\"",
+    "title": "",
+    "description": "",
+    "headings": null,
+    "links": null,
+    "images": null,
+    "status_code": 0,
+    "content_type": "",
+    "scraped_at": "2026-07-15T11:36:44.880879197+01:00",
+    "response_time_ms": 0,
+    "word_count": 0,
+    "error": "parse \"\\\"https://github.com\\\"\": first path segment in URL cannot contain colon"
+  }
+]

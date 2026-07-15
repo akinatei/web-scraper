@@ -1,0 +1,82 @@
+{{define "content"}}
+<div class="container">
+    <div class="results-header">
+        <h1>📊 Scraping Results</h1>
+        <p>Total pages scraped: <strong>{{.total}}</strong></p>
+        {{if .file}}
+            <p class="file-info">Results saved to: <code>{{.file}}</code></p>
+        {{end}}
+    </div>
+
+    {{if .error}}
+        <div class="error">{{.error}}</div>
+    {{end}}
+
+    {{if .results}}
+        <div class="results-grid">
+            {{range .results}}
+            <div class="result-card">
+                <div class="result-header">
+                    <h3><a href="{{.URL}}" target="_blank">{{.Title}}</a></h3>
+                    <span class="status {{if .Error}}error-status{{else}}success-status{{end}}">
+                        {{if .Error}}❌ Failed{{else}}✅ Success{{end}}
+                    </span>
+                </div>
+
+                {{if .Error}}
+                    <div class="result-error">{{.Error}}</div>
+                {{else}}
+                    <div class="result-meta">
+                        <span class="meta-item">📄 {{.WordCount}} words</span>
+                        <span class="meta-item">⏱️ {{.ResponseTime.Milliseconds}}ms</span>
+                        <span class="meta-item">📊 HTTP {{.StatusCode}}</span>
+                    </div>
+
+                    {{if .Description}}
+                        <p class="result-description">{{.Description}}</p>
+                    {{end}}
+
+                    {{if .Headings}}
+                        <div class="result-headings">
+                            <h4>Headings</h4>
+                            <ul>
+                                {{range $tag, $text := .Headings}}
+                                    <li><strong>{{$tag}}:</strong> {{$text}}</li>
+                                {{end}}
+                            </ul>
+                        </div>
+                    {{end}}
+
+                    {{if .Links}}
+                        <div class="result-links">
+                            <h4>Links ({{len .Links}})</h4>
+                            <ul>
+                                {{range .Links}}
+                                    <li><a href="{{.}}" target="_blank">{{.}}</a></li>
+                                {{end}}
+                            </ul>
+                        </div>
+                    {{end}}
+
+                    {{if .Images}}
+                        <div class="result-images">
+                            <h4>Images ({{len .Images}})</h4>
+                            <div class="image-grid">
+                                {{range .Images}}
+                                    <img src="{{.}}" alt="Image" onerror="this.style.display='none'">
+                                {{end}}
+                            </div>
+                        </div>
+                    {{end}}
+                {{end}}
+            </div>
+            {{end}}
+        </div>
+    {{else}}
+        <div class="no-results">
+            <p>No results yet. <a href="/">Go scrape some URLs!</a></p>
+        </div>
+    {{end}}
+</div>
+{{end}}
+{{template "layout" .}}

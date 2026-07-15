@@ -1,0 +1,47 @@
+{{define "content"}}
+<div class="container">
+    <div class="hero">
+        <h1>🕷️ Web Scraper</h1>
+        <p>Enter URLs to scrape simultaneously with concurrent workers</p>
+    </div>
+
+    <div class="scraper-form">
+        <form id="scrape-form">
+            <div class="form-group">
+                <label for="urls">Enter URLs (one per line)</label>
+                <textarea id="urls" rows="5" placeholder="https://example.com&#10;https://another-site.com&#10;https://third-site.com"></textarea>
+            </div>
+            <button type="submit" id="scrape-btn">🚀 Start Scraping</button>
+        </form>
+        <div id="progress" class="progress" style="display: none;">
+            <div class="spinner"></div>
+            <p>Scraping in progress... This may take a moment.</p>
+        </div>
+        <div id="result" class="result" style="display: none;"></div>
+        <div id="error" class="error" style="display: none;"></div>
+    </div>
+
+    <div class="features">
+        <h2>Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>⚡ Concurrent</h3>
+                <p>Scrapes multiple URLs simultaneously using Go's goroutines</p>
+            </div>
+            <div class="feature-card">
+                <h3>🚀 Fast</h3>
+                <p>Worker pool with rate limiting for efficient scraping</p>
+            </div>
+            <div class="feature-card">
+                <h3>📊 Rich Data</h3>
+                <p>Extracts titles, descriptions, headings, links, images, and word count</p>
+            </div>
+            <div class="feature-card">
+                <h3>💾 Persistence</h3>
+                <p>Results are saved as JSON for later analysis</p>
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}
+{{template "layout" .}}

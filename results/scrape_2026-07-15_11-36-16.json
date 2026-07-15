@@ -1,0 +1,44 @@
+[
+  {
+    "url": "\"https://github.com\"",
+    "title": "",
+    "description": "",
+    "headings": null,
+    "links": null,
+    "images": null,
+    "status_code": 0,
+    "content_type": "",
+    "scraped_at": "2026-07-15T11:36:16.968796818+01:00",
+    "response_time_ms": 0,
+    "word_count": 0,
+    "error": "parse \"\\\"https://github.com\\\"\": first path segment in URL cannot contain colon"
+  },
+  {
+    "url": "\"https://golang.org\",",
+    "title": "",
+    "description": "",
+    "headings": null,
+    "links": null,
+    "images": null,
+    "status_code": 0,
+    "content_type": "",
+    "scraped_at": "2026-07-15T11:36:16.969530561+01:00",
+    "response_time_ms": 0,
+    "word_count": 0,
+    "error": "parse \"\\\"https://golang.org\\\",\": first path segment in URL cannot contain colon"
+  },
+  {
+    "url": "\"https://example.com\",",
+    "title": "",
+    "description": "",
+    "headings": null,
+    "links": null,
+    "images": null,
+    "status_code": 0,
+    "content_type": "",
+    "scraped_at": "2026-07-15T11:36:16.968989219+01:00",
+    "response_time_ms": 0,
+    "word_count": 0,
+    "error": "parse \"\\\"https://example.com\\\",\": first path segment in URL cannot contain colon"
+  }
+]
